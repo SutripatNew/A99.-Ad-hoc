@@ -1,3 +1,4 @@
+---- Edit at SSIS
 select distinct CONVERT(VARCHAR(10), F.DT,112) AS DT_STR,DT,
 [DT_YR],[DT_MO],(DT_YR * 100) + DT_MO as DT_YM,
 datename(m,[DT])+' '+cast(datepart(yyyy,[DT]) as varchar) as MonthYear,
@@ -31,5 +32,5 @@ WHEN F.DT_MO = 12 THEN 'Dec'
 ELSE NULL END AS DT_MO_STR2
 
   from [TNTL_BI].[stg].[TEMP_DATE_INDEX] F
-  WHERE DT_YR >= YEAR(GETDATE())-1
+  WHERE DT_YR >= YEAR(GETDATE())-2
 AND DT_YR <= YEAR(GETDATE())
